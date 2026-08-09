@@ -806,7 +806,7 @@ class Plugin {
 			array(
 				'action' => 'rp',
 				'key'    => $key,
-				'login'  => $user_login,
+				'login'  => rawurlencode( $user_login ),
 			),
 			$this->new_login_url( 'login' )
 		);

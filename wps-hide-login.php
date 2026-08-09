@@ -7,7 +7,7 @@ Author: WPServeur, NicolasKulka, wpformation; extended fork by David Rahrer
 Author URI: https://github.com/david-rahrer/wps-hide-login
 Plugin URI: https://github.com/david-rahrer/wps-hide-login
 Update URI: https://github.com/david-rahrer/wps-hide-login
-Version: 1.9.18.1
+Version: 1.9.18.2
 Requires at least: 4.1
 Tested up to: 6.9
 Requires PHP: 7.0
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants
-define( 'WPS_HIDE_LOGIN_VERSION', '1.9.18.1' );
+define( 'WPS_HIDE_LOGIN_VERSION', '1.9.18.2' );
 define( 'WPS_HIDE_LOGIN_FOLDER', 'wps-hide-login' );
 
 define( 'WPS_HIDE_LOGIN_URL', plugin_dir_url( __FILE__ ) );
