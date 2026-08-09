@@ -1,11 +1,13 @@
 <?php
 /*
-Plugin Name: WPS Hide Login
-Description: Protect your website by changing the login URL and preventing access to wp-login.php page and wp-admin directory while not logged-in
+Plugin Name: WPS Hide Login Extended
+Description: Independent fork of WPS Hide Login with extended handling for password-reset and comment-moderation login links. No support is provided for this fork.
 Donate link: https://www.paypal.me/donateKulkaNicolas
-Author: WPServeur, NicolasKulka, wpformation
-Author URI: https://wpserveur.net
-Version: 1.9.18
+Author: WPServeur, NicolasKulka, wpformation; extended fork by David Rahrer
+Author URI: https://github.com/david-rahrer/wps-hide-login
+Plugin URI: https://github.com/david-rahrer/wps-hide-login
+Update URI: https://github.com/david-rahrer/wps-hide-login
+Version: 1.9.18.1
 Requires at least: 4.1
 Tested up to: 6.9
 Requires PHP: 7.0
@@ -21,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants
-define( 'WPS_HIDE_LOGIN_VERSION', '1.9.18' );
+define( 'WPS_HIDE_LOGIN_VERSION', '1.9.18.1' );
 define( 'WPS_HIDE_LOGIN_FOLDER', 'wps-hide-login' );
 
 define( 'WPS_HIDE_LOGIN_URL', plugin_dir_url( __FILE__ ) );
