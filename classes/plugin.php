@@ -81,6 +81,10 @@ class Plugin {
 
 		add_action( 'template_redirect', array( $this, 'redirect_export_data' ) );
 		add_filter( 'login_url', array( $this, 'login_url' ), 10, 3 );
+		add_filter( 'lostpassword_url', array( $this, 'lostpassword_url' ), 10, 2 );
+		add_filter( 'retrieve_password_message', array( $this, 'retrieve_password_message' ), 999, 4 );
+		add_filter( 'retrieve_password_notification_email', array( $this, 'retrieve_password_notification_email' ), 999, 4 );
+		add_filter( 'comment_moderation_text', array( $this, 'comment_moderation_text' ), 999, 2 );
 
 		add_filter( 'user_request_action_email_content', array( $this, 'user_request_action_email_content' ), 999, 2 );
 
@@ -599,7 +603,8 @@ class Plugin {
 
 				$requested_redirect_to = '';
 				if ( isset( $_REQUEST['redirect_to'] ) ) {
-					$requested_redirect_to = $_REQUEST['redirect_to'];
+					$requested_redirect_to = wp_unslash( $_REQUEST['redirect_to'] );
+					$redirect_to = wp_validate_redirect( $requested_redirect_to, admin_url() );
 				}
 
 				if ( is_user_logged_in() ) {
@@ -773,6 +778,76 @@ class Plugin {
 		}
 
 		return $login_url;
+	}
+
+	public function lostpassword_url( $lostpassword_url, $redirect ) {
+		$args = array(
+			'action' => 'lostpassword',
+		);
+
+		if ( ! empty( $redirect ) ) {
+			$args['redirect_to'] = $redirect;
+		}
+
+		return add_query_arg( $args, $this->new_login_url() );
+	}
+
+	private function hidden_login_redirect_url( $redirect ) {
+		return add_query_arg( 'redirect_to', $redirect, $this->new_login_url() );
+	}
+
+	private function rewrite_password_reset_message( $message, $key, $user_login ) {
+		$standard_url = network_site_url(
+			'wp-login.php?action=rp&key=' . rawurlencode( $key ) . '&login=' . rawurlencode( $user_login ),
+			'login'
+		);
+
+		$hidden_url = add_query_arg(
+			array(
+				'action' => 'rp',
+				'key'    => $key,
+				'login'  => $user_login,
+			),
+			$this->new_login_url( 'login' )
+		);
+
+		$message = str_replace( $standard_url, $hidden_url, $message );
+
+		return preg_replace(
+			'#https?://[^\s<>"]+/wp-login\.php\?action=(?:rp|resetpass)[^\s<>"]*#i',
+			$hidden_url,
+			$message
+		);
+	}
+
+	public function retrieve_password_message( $message, $key, $user_login, $user_data ) {
+		return $this->rewrite_password_reset_message( $message, $key, $user_login );
+	}
+
+	public function retrieve_password_notification_email( $defaults, $key, $user_login, $user_data ) {
+		if ( isset( $defaults['message'] ) ) {
+			$defaults['message'] = $this->rewrite_password_reset_message( $defaults['message'], $key, $user_login );
+		}
+
+		return $defaults;
+	}
+
+	public function comment_moderation_text( $notify_message, $comment_id ) {
+		$admin_base = admin_url();
+
+		return preg_replace_callback(
+			'#https?://[^\s<>"]+#i',
+			function ( $matches ) use ( $admin_base ) {
+				$url = $matches[0];
+
+				if ( strpos( $url, $admin_base ) !== 0 ) {
+					return $url;
+				}
+
+				return $this->hidden_login_redirect_url( $url );
+			},
+			$notify_message
+		);
 	}
 
 	/**

@@ -12,6 +12,13 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Change wp-login.php to anything you want.
 
+
+== About this fork ==
+
+This package is an independent fork of WPS Hide Login. It was created to extend handling of WordPress-generated password-reset and comment-moderation links so they can use the configured hidden login URL while preserving their intended destination.
+
+This fork is not affiliated with, endorsed by, or supported by the original WPS Hide Login developers. It is provided as-is, without warranty or any promise of technical support or continued maintenance. Original attribution and GPLv2-or-later licensing are retained.
+
 == Description ==
 
 = English =
